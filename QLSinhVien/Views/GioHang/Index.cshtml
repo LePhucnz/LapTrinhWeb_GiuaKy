@@ -1,0 +1,50 @@
+﻿@model List<QLSinhVien.Models.HocPhan>
+
+@{
+    ViewData["Title"] = "Đăng Kí Học Phần";
+    var tongHocPhan = Model.Count;
+    var tongTinChi = Model.Sum(hp => hp.SoTinChi);
+}
+
+<h2>Học phần đã đăng ký</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Mã HP</th>
+            <th>Tên học phần</th>
+            <th>Số tín chỉ</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var hp in Model)
+        {
+            <tr>
+                <td>@hp.MaHP</td>
+                <td>@hp.TenHP</td>
+                <td>@hp.SoTinChi</td>
+                <td>
+                    <a asp-action="Remove" asp-route-id="@hp.MaHP" class="btn btn-danger">
+                        Xóa
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>Số học phần: @tongHocPhan</p>
+<p>Tổng số tín chỉ: @tongTinChi</p>
+
+<form asp-action="Clear" method="post">
+    <button type="submit" class="btn btn-warning">Xóa Đăng Kí</button>
+</form>
+
+<form asp-action="Save" method="post">
+    <button type="submit" class="btn btn-success">Lưu đăng ký</button>
+</form>
+
+<a asp-controller="HocPhans" asp-action="Index" class="btn btn-secondary">
+    Quay lại
+</a>

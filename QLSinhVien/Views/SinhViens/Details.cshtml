@@ -1,0 +1,68 @@
+﻿<div class="row">
+    <!-- ẢNH -->
+    <div class="col-md-4 text-center">
+        @if (!string.IsNullOrEmpty(Model.Hinh))
+        {
+            <img src="@Model.Hinh" class="img-fluid rounded shadow" style="max-height:250px;" />
+        }
+        else
+        {
+            <img src="/images/no-image.png" class="img-fluid rounded shadow" style="max-height:250px;" />
+            <p class="text-muted mt-2">Chưa có ảnh</p>
+        }
+    </div>
+
+    <!-- THÔNG TIN -->
+    <div class="col-md-8">
+        <table class="table table-bordered">
+            <tr>
+                <th style="width:30%">Mã sinh viên</th>
+                <td>@Model.MaSV</td>
+            </tr>
+
+            <tr>
+                <th>Họ tên</th>
+                <td>@Model.HoTen</td>
+            </tr>
+
+            <tr>
+                <th>Giới tính</th>
+                <td>
+                    @if (Model.GioiTinh == "Nam")
+                    {
+                        <span class="badge bg-primary">Nam</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Nữ</span>
+                    }
+                </td>
+            </tr>
+
+            <tr>
+                <th>Ngày sinh</th>
+                <td>@Model.NgaySinh.ToString("dd/MM/yyyy")</td>
+            </tr>
+
+            <tr>
+                <th>Ngành học</th>
+                <td>
+                    <span class="badge bg-success">
+                        @Model.NganhHoc?.TenNganh
+                    </span>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- BUTTON -->
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model.MaSV" class="btn btn-warning">
+        <i class="bi bi-pencil-square"></i> Sửa
+    </a>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Quay lại
+    </a>
+</div>
